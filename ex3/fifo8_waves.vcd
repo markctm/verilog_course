@@ -1,0 +1,209 @@
+$date
+	Sun Nov 15 17:32:26 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module fifo8_tb $end
+$var wire 8 ! tb_rxData [7:0] $end
+$var wire 1 " tb_rxAckH $end
+$var wire 1 # tb_fifoNotEmptyH $end
+$var wire 1 $ tb_fifoGTHalfFullH $end
+$var wire 1 % tb_fifoFullH $end
+$var reg 1 & tb_getNextByteH $end
+$var reg 1 ' tb_resetL $end
+$var reg 8 ( tb_rxByte [7:0] $end
+$var reg 1 ) tb_rxByteAvailH $end
+$var reg 1 * tb_sysClk $end
+$scope module fifo8_inst0 $end
+$var wire 1 * clk $end
+$var wire 1 & getNextByteH $end
+$var wire 1 ' resetL $end
+$var wire 8 + rxByte [7:0] $end
+$var wire 1 ) rxByteAvailH $end
+$var reg 1 , acceptWrite $end
+$var reg 8 - byte0 [7:0] $end
+$var reg 8 . byte1 [7:0] $end
+$var reg 8 / byte2 [7:0] $end
+$var reg 8 0 byte3 [7:0] $end
+$var reg 8 1 byte4 [7:0] $end
+$var reg 8 2 byte5 [7:0] $end
+$var reg 8 3 byte6 [7:0] $end
+$var reg 8 4 byte7 [7:0] $end
+$var reg 1 5 doCommit $end
+$var reg 1 6 doRead $end
+$var reg 4 7 fifoCount [3:0] $end
+$var reg 1 % fifoFullH $end
+$var reg 1 $ fifoGTHalfFullH $end
+$var reg 1 # fifoNotEmptyH $end
+$var reg 4 8 nextCount [3:0] $end
+$var reg 3 9 nextRdAddr [2:0] $end
+$var reg 3 : nextWrAddr [2:0] $end
+$var reg 8 ; pendingData [7:0] $end
+$var reg 1 < pendingWrite $end
+$var reg 3 = rdAddr [2:0] $end
+$var reg 1 " rxAckH $end
+$var reg 8 > rxData [7:0] $end
+$var reg 3 ? wrAddr [2:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 ?
+b0 >
+b0 =
+0<
+b0 ;
+bx :
+bx 9
+bx 8
+b0 7
+x6
+x5
+b0 4
+b0 3
+b0 2
+b0 1
+b0 0
+b0 /
+b0 .
+b0 -
+x,
+b0 +
+0*
+0)
+b0 (
+0'
+0&
+0%
+0$
+0#
+0"
+b0 !
+$end
+#500
+1*
+#1000
+0*
+#1500
+0,
+b0 9
+b0 :
+b0 8
+06
+05
+1'
+1*
+#2000
+0*
+#2500
+1*
+#3000
+0*
+#3500
+1*
+#4000
+b1 (
+b1 +
+1)
+0*
+#4500
+b1 ;
+1<
+1"
+1,
+1*
+#5000
+b10 (
+b10 +
+0*
+#5500
+b1 !
+b1 >
+1#
+b1 7
+b1 ?
+b10 ;
+b1 -
+b1 8
+b1 :
+15
+1*
+#6000
+b11 (
+b11 +
+0*
+#6500
+b10 7
+b10 ?
+b11 ;
+b10 .
+b10 8
+b10 :
+1*
+#7000
+b0 (
+b0 +
+0)
+0*
+#7500
+b11 7
+b11 ?
+0<
+0"
+b11 /
+0,
+b11 8
+b11 :
+1*
+#7600
+1&
+#8000
+0*
+#8500
+b10 !
+b10 >
+b10 7
+b1 =
+b10 8
+b1 9
+16
+05
+1*
+#9000
+0*
+#9500
+b11 !
+b11 >
+b1 7
+b10 =
+b1 8
+b10 9
+1*
+#10000
+0*
+#10500
+b0 !
+b0 >
+0#
+b0 7
+b11 =
+b0 8
+b11 9
+1*
+#10600
+0&
+#11000
+0*
+#11500
+06
+1*
+#12000
+0*
+#12500
+1*
+#12600
