@@ -1,9 +1,11 @@
-module fifo8 (
-input clk, resetL, rxByteAvailH, getNextByteH,
-input [7:0] rxByte,
-output  rxAckH,
-output  fifoNotEmptyH, fifoFullH, fifoGTHalfFullH,
-output reg [7:0] rxData
+module sram_controller (
+input sysClk, resetL, reqH, readH,
+input [17:0] userAdr,
+input [15:0] userWrData,
+output ackH, ceL, oeL, weL,
+output [15:0] userReadData,
+output [17:0] sramA,
+inout [15:0] DQ
 );
 
 
