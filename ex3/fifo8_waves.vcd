@@ -1,5 +1,5 @@
 $date
-	Sun Nov 15 17:32:26 2026
+	Sun Nov 22 22:56:09 2026
 $end
 $version
 	Icarus Verilog
@@ -18,65 +18,77 @@ $var reg 1 ' tb_resetL $end
 $var reg 8 ( tb_rxByte [7:0] $end
 $var reg 1 ) tb_rxByteAvailH $end
 $var reg 1 * tb_sysClk $end
+$var integer 32 + tick_count [31:0] $end
+$var integer 32 , tx_idx [31:0] $end
 $scope module fifo8_inst0 $end
+$var wire 36 - Mark_Moreira [35:0] $end
 $var wire 1 * clk $end
+$var wire 1 . decrementH $end
 $var wire 1 & getNextByteH $end
+$var wire 1 / incrementH $end
+$var wire 1 0 load0 $end
+$var wire 1 1 load1 $end
+$var wire 1 2 load2 $end
+$var wire 1 3 load3 $end
+$var wire 1 4 load4 $end
+$var wire 1 5 load5 $end
+$var wire 1 6 load6 $end
+$var wire 1 7 load7 $end
 $var wire 1 ' resetL $end
-$var wire 8 + rxByte [7:0] $end
+$var wire 1 " rxAckH $end
+$var wire 8 8 rxByte [7:0] $end
 $var wire 1 ) rxByteAvailH $end
-$var reg 1 , acceptWrite $end
-$var reg 8 - byte0 [7:0] $end
-$var reg 8 . byte1 [7:0] $end
-$var reg 8 / byte2 [7:0] $end
-$var reg 8 0 byte3 [7:0] $end
-$var reg 8 1 byte4 [7:0] $end
-$var reg 8 2 byte5 [7:0] $end
-$var reg 8 3 byte6 [7:0] $end
-$var reg 8 4 byte7 [7:0] $end
-$var reg 1 5 doCommit $end
-$var reg 1 6 doRead $end
-$var reg 4 7 fifoCount [3:0] $end
-$var reg 1 % fifoFullH $end
-$var reg 1 $ fifoGTHalfFullH $end
-$var reg 1 # fifoNotEmptyH $end
-$var reg 4 8 nextCount [3:0] $end
-$var reg 3 9 nextRdAddr [2:0] $end
-$var reg 3 : nextWrAddr [2:0] $end
-$var reg 8 ; pendingData [7:0] $end
-$var reg 1 < pendingWrite $end
-$var reg 3 = rdAddr [2:0] $end
-$var reg 1 " rxAckH $end
-$var reg 8 > rxData [7:0] $end
-$var reg 3 ? wrAddr [2:0] $end
+$var wire 1 9 writeEnH $end
+$var wire 1 # fifoNotEmptyH $end
+$var wire 1 $ fifoGTHalfFullH $end
+$var wire 1 % fifoFullH $end
+$var reg 8 : byte0 [7:0] $end
+$var reg 8 ; byte1 [7:0] $end
+$var reg 8 < byte2 [7:0] $end
+$var reg 8 = byte3 [7:0] $end
+$var reg 8 > byte4 [7:0] $end
+$var reg 8 ? byte5 [7:0] $end
+$var reg 8 @ byte6 [7:0] $end
+$var reg 8 A byte7 [7:0] $end
+$var reg 4 B fifoCount [3:0] $end
+$var reg 3 C rdAddr [2:0] $end
+$var reg 8 D rxData [7:0] $end
+$var reg 3 E wrAddr [2:0] $end
 $upscope $end
 $upscope $end
 $enddefinitions $end
 #0
 $dumpvars
+b0 E
+b0 D
+b0 C
+b0 B
+b0 A
+b0 @
 b0 ?
 b0 >
 b0 =
-0<
+b0 <
 b0 ;
-bx :
-bx 9
-bx 8
-b0 7
-x6
-x5
-b0 4
-b0 3
-b0 2
-b0 1
-b0 0
-b0 /
-b0 .
-b0 -
-x,
-b0 +
-0*
+b0 :
+09
+b1 8
+07
+06
+05
+04
+03
+02
+01
+00
+0/
+0.
+b101000000000000010000111000100110111 -
+b0 ,
+bx +
+1*
 0)
-b0 (
+b1 (
 0'
 0&
 0%
@@ -86,124 +98,241 @@ b0 (
 b0 !
 $end
 #500
-1*
-#1000
-0*
-#1500
-0,
-b0 9
-b0 :
-b0 8
-06
-05
 1'
-1*
-#2000
-0*
-#2500
-1*
-#3000
-0*
-#3500
-1*
-#4000
-b1 (
-b1 +
-1)
-0*
-#4500
-b1 ;
-1<
-1"
-1,
-1*
 #5000
-b10 (
-b10 +
 0*
 #5500
-b1 !
-b1 >
+10
+1/
+19
+1"
+b1 +
+1)
+#5600
+b1 ,
+#10000
+00
+11
 1#
-b1 7
-b1 ?
-b10 ;
-b1 -
-b1 8
+b1 !
+b1 D
+b1 B
+b1 E
 b1 :
-15
 1*
-#6000
-b11 (
+#10200
+b10 +
+b10 (
+b10 8
+#10300
+b10 ,
+#15000
+0*
+#20000
+12
+01
+b10 B
+b10 E
+b10 ;
+1*
+#20200
 b11 +
-0*
-#6500
-b10 7
-b10 ?
-b11 ;
-b10 .
-b10 8
-b10 :
-1*
-#7000
-b0 (
-b0 +
-0)
-0*
-#7500
-b11 7
-b11 ?
-0<
-0"
-b11 /
-0,
+b11 (
 b11 8
-b11 :
-1*
-#7600
-1&
-#8000
+#20300
+b11 ,
+#25000
 0*
-#8500
-b10 !
-b10 >
-b10 7
-b1 =
-b10 8
-b1 9
+#30000
+02
+13
+b11 B
+b11 E
+b11 <
+1*
+#30200
+b100 +
+b100 (
+b100 8
+#30300
+b100 ,
+#35000
+0*
+#40000
+14
+03
+07
+1$
+b100 B
+b100 E
+b100 =
+1*
+#40200
+b101 +
+b101 (
+b101 8
+#40300
+b101 ,
+#45000
+0*
+#50000
+04
+15
+b101 B
+b101 E
+b101 >
+1*
+#50200
+b110 +
+b110 (
+b110 8
+#50300
+b110 ,
+#55000
+0*
+#60000
 16
 05
+b110 B
+b110 E
+b110 ?
 1*
-#9000
+#60200
+b111 +
+b111 (
+b111 8
+#60300
+b111 ,
+#65000
 0*
-#9500
-b11 !
-b11 >
-b1 7
-b10 =
-b1 8
-b10 9
-1*
-#10000
-0*
-#10500
-b0 !
-b0 >
-0#
-b0 7
-b11 =
-b0 8
-b11 9
-1*
-#10600
-0&
-#11000
-0*
-#11500
+#70000
 06
+17
+b111 B
+b111 E
+b111 @
 1*
-#12000
+#70200
+b1000 +
+b1000 (
+b1000 8
+#70300
+b1000 ,
+#75000
 0*
-#12500
+#80000
+0"
+09
+0/
+07
+1%
+b1000 B
+b0 E
+b1000 A
 1*
-#12600
+#80200
+b1001 +
+b1001 (
+b1001 8
+#85000
+0*
+#90000
+1*
+#90200
+b1010 +
+#95000
+0*
+#100000
+1*
+#100100
+10
+1/
+19
+1.
+1"
+1&
+#100200
+b1011 +
+#100300
+b1001 ,
+#105000
+0*
+#110000
+00
+11
+b10 !
+b10 D
+b1 C
+b1 E
+b1001 :
+1*
+#110200
+b1100 +
+b1010 (
+b1010 8
+#110300
+b1010 ,
+#115000
+0*
+#120000
+12
+01
+b11 !
+b11 D
+b10 C
+b10 E
+b1010 ;
+1*
+#120200
+b1101 +
+b1011 (
+b1011 8
+#120300
+b1011 ,
+#125000
+0*
+#130000
+02
+13
+b100 !
+b100 D
+b11 C
+b11 E
+b1011 <
+1*
+#130100
+03
+0/
+09
+0"
+0)
+#130200
+b1110 +
+b1100 (
+b1100 8
+#135000
+0*
+#140000
+b101 !
+b101 D
+0%
+b100 C
+b111 B
+1*
+#140100
+0.
+0&
+#140200
+b1111 +
+#145000
+0*
+#150000
+1*
+#150200
+b10000 +
+#155000
+0*
+#160000
+1*
+#160200
+b10001 +

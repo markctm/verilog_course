@@ -1,0 +1,84 @@
+VCD info: dumpfile fifo8_waves.vcd opened for output.
+****(tick=1)****
+rxByte Write Accepted: 01 
+FIFO STATUS : tick=1 read=0 full=0 notEmpty=0 halfFull=0 
+****END (tick=1)****
+
+****(tick=2)****
+rxByte Write Accepted: 02 
+FIFO STATUS : tick=2 read=0 full=0 notEmpty=1 halfFull=0 
+****END (tick=2)****
+
+****(tick=3)****
+rxByte Write Accepted: 03 
+FIFO STATUS : tick=3 read=0 full=0 notEmpty=1 halfFull=0 
+****END (tick=3)****
+
+****(tick=4)****
+rxByte Write Accepted: 04 
+FIFO STATUS : tick=4 read=0 full=0 notEmpty=1 halfFull=0 
+****END (tick=4)****
+
+****(tick=5)****
+rxByte Write Accepted: 05 
+FIFO STATUS : tick=5 read=0 full=0 notEmpty=1 halfFull=1 
+****END (tick=5)****
+
+****(tick=6)****
+rxByte Write Accepted: 06 
+FIFO STATUS : tick=6 read=0 full=0 notEmpty=1 halfFull=1 
+****END (tick=6)****
+
+****(tick=7)****
+rxByte Write Accepted: 07 
+FIFO STATUS : tick=7 read=0 full=0 notEmpty=1 halfFull=1 
+****END (tick=7)****
+
+****(tick=8)****
+rxByte Write Accepted: 08 
+FIFO STATUS : tick=8 read=0 full=0 notEmpty=1 halfFull=1 
+****END (tick=8)****
+
+****(tick=9)****
+rxByte Write Rejected: 09 
+FIFO STATUS : tick=9 read=0 full=1 notEmpty=1 halfFull=1 
+****END (tick=9)****
+
+****(tick=10)****
+rxByte Write Rejected: 09 
+FIFO STATUS : tick=10 read=0 full=1 notEmpty=1 halfFull=1 
+****END (tick=10)****
+
+****(tick=11)****
+rxByte Write Accepted: 09 
+Reading next byte at data=01
+FIFO STATUS : tick=11 read=1 full=1 notEmpty=1 halfFull=1 
+****END (tick=11)****
+
+****(tick=12)****
+rxByte Write Accepted: 0a 
+Reading next byte at data=02
+FIFO STATUS : tick=12 read=1 full=1 notEmpty=1 halfFull=1 
+****END (tick=12)****
+
+****(tick=13)****
+rxByte Write Accepted: 0b 
+Reading next byte at data=03
+FIFO STATUS : tick=13 read=1 full=1 notEmpty=1 halfFull=1 
+****END (tick=13)****
+
+****(tick=14)****
+Reading next byte at data=04
+FIFO STATUS : tick=14 read=1 full=1 notEmpty=1 halfFull=1 
+****END (tick=14)****
+
+****(tick=15)****
+FIFO STATUS : tick=15 read=0 full=0 notEmpty=1 halfFull=1 
+****END (tick=15)****
+
+****(tick=16)****
+FIFO STATUS : tick=16 read=0 full=0 notEmpty=1 halfFull=1 
+****END (tick=16)****
+
+                1602 Finish Application of Stimulus
+fifo8_tb.v:120: $finish called at 160200 (1ps)
