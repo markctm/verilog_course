@@ -1,151 +1,268 @@
-module sram_controller (
-input sysClk, resetL, reqH, readH,
-input [17:0] userAdr,
-input [15:0] userWrData,
-output ackH, ceL, oeL, weL,
-output [15:0] userReadData,
-output [17:0] sramA,
-inout [15:0] DQ
-);
+
+`timescale 1ns/10ps
+module sram_controller(sysClk, resetL,
+                        reqH,
+                        readH,
+                        ackH,
+                        userAdr,
+                        userWrData,
+                        userReadData,
+                        ceL,
+                        oeL,
+                        weL,
+                        sramA,
+                        DQ);
+                        
+input sysClk, resetL, reqH, readH;
+input [17:0]  userAdr;
+input [15:0]  userWrData;
+
+output  ackH, ceL, oeL, weL;
+output [15:0] userReadData;
+output [17:0] sramA;
+inout [15:0]  DQ;
+
+localparam rdWrInit  = 5'b00000;
+
+localparam rdSt0     = 5'b00010;
+localparam rdSt1     = 5'b00011;
+localparam rdSt2     = 5'b00111;
+localparam rdSt3     = 5'b01000;
+localparam rdSt4     = 5'b01001;
+localparam rdSt5     = 5'b01011;
 
 
-
-wire [35:0] Mark_Moreira;
-assign Mark_Moreira = 36'hA00087137;
-
-
-
-// DECLARATION wrAddr and rdAddr for FIFO addressing
-
-reg [2:0] wrAddr;
-reg [2:0] rdAddr;
+localparam wrSt0     = 5'b00001;
+localparam wrSt1     = 5'b00101;
+localparam wrSt2     = 5'b01101;
+localparam wrSt3     = 5'b01111;
+localparam wrSt4     = 5'b10000;
+localparam wrSt5     = 5'b10001;
 
 
-//Write Combinational Logic 
-wire incrementH = (rxByteAvailH == 1'b1 && getNextByteH == 1'b0 && fifoFullH == 1'b0) || (rxByteAvailH == 1'b1 && getNextByteH == 1'b1);
+// I'm going to use the word "set" rather than "assert"
+wire setCEH,setOEH,setWEH,clearCEH,clearOEH,clearWEH,
+setDriveBusH,clearDriveBusH,loadReadDataH, grabAddressH;
+reg [4:0] sramFsmState;
+reg driveBusH,ceL,weL,oeL,ackH;
+reg [15:0] userReadData;
+reg [17:0] sramA;
+wire [15:0] DQ;
 
-//Write Enable Signal
-wire writeEnH = (rxByteAvailH == 1'b1 && getNextByteH == 1'b0 && fifoFullH == 1'b0) || (rxByteAvailH == 1'b1 && getNextByteH == 1'b1);
+assign DQ = (driveBusH) ? userWrData : 16'bz;
 
-// Read Combinational Logic 
-wire decrementH = (rxByteAvailH == 1'b0 && getNextByteH == 1'b1) || (rxByteAvailH == 1'b1 && getNextByteH == 1'b1);
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            sramFsmState <= rdWrInit;
+         end
+      else
+         begin
+            case(sramFsmState)
+               rdWrInit: begin
+                           if (reqH==1'b1)
+                              begin
+                                 if (readH==1'b1)
+                                    begin
+                                       sramFsmState <= rdSt0;
+                                    end
+                                 else
+                                    begin
+                                       sramFsmState <= wrSt0;
+                                    end
+                              end
+                           else
+                              begin
+                                 sramFsmState <= rdWrInit;
+                              end
+                         end
+               rdSt0: begin
+                        sramFsmState <= rdSt1;
+                      end
+               rdSt1: begin
+                        sramFsmState <= rdSt2;
+                      end
+               rdSt2: begin
+                        sramFsmState <= rdSt3;
+                      end
+               rdSt3: begin
+                        sramFsmState <= rdSt4;
+                      end
+               rdSt4: begin
+                        sramFsmState <= rdSt5;
+                      end
+               rdSt5: begin
+                        sramFsmState <= rdWrInit;
+                      end
 
 
-// Load Signals for FIFO Write Operations
-
-wire load0=   (~wrAddr[0] &  ~wrAddr[1] &  ~wrAddr[2] & writeEnH);
-wire load1 =  (wrAddr[0]  &  ~wrAddr[1] &  ~wrAddr[2] & writeEnH);
-wire load2 =  (~wrAddr[0] &   wrAddr[1] &  ~wrAddr[2] & writeEnH);
-wire load3 =  (wrAddr[0]  &  wrAddr[1]  & ~wrAddr[2]  & writeEnH);
-wire load4 =  (~wrAddr[0] &  ~wrAddr[1] &  wrAddr[2]  & writeEnH);
-wire load5 =  (wrAddr[0]  &  ~wrAddr[1] &  wrAddr[2]  & writeEnH);
-wire load6 =  (~wrAddr[0] &  wrAddr[1]  &  wrAddr[2]  & writeEnH);
-wire load7 =  (wrAddr[0]  &  wrAddr[1]  &  wrAddr[2]  & writeEnH);
-
-
-// combinational logic for FIFO status signals and Ack
-
-assign fifoNotEmptyH = (fifoCount > 0) ? 1'b1 : 1'b0; 
-assign fifoGTHalfFullH = (fifoCount >= 4) ? 1'b1 : 1'b0;
-assign fifoFullH = (fifoCount >= 8) ? 1'b1 : 1'b0;
-assign rxAckH = (rxByteAvailH == 1'b1 && getNextByteH == 1'b0 && fifoFullH == 1'b0)  ||
-                (rxByteAvailH == 1'b1 && getNextByteH == 1'b1);
-
-
-
-reg [3:0] fifoCount;
-reg [7:0] byte0;
-reg [7:0] byte1;
-reg [7:0] byte2;
-reg [7:0] byte3;
-reg [7:0] byte4;
-reg [7:0] byte5;
-reg [7:0] byte6;
-reg [7:0] byte7;
-
-always @(posedge clk or negedge resetL)
-begin
-    if (resetL == 1'b0)
-        begin
-            fifoCount <= 0;
-            wrAddr <= 3'b000;
-            rdAddr <= 3'b000;
-
-            byte0 <= 8'd0;
-            byte1 <= 8'd0;
-            byte2 <= 8'd0;
-            byte3 <= 8'd0;
-            byte4 <= 8'd0;
-            byte5 <= 8'd0;
-            byte6 <= 8'd0;
-            byte7 <= 8'd0;
-
-        end
-    else
-        begin  
-           if (incrementH == 1'b1 && decrementH == 1'b0)
-               begin
-
-                    case (wrAddr)
-                        3'b000: byte0 <= rxByte;
-                        3'b001: byte1 <= rxByte;
-                        3'b010: byte2 <= rxByte;
-                        3'b011: byte3 <= rxByte;
-                        3'b100: byte4 <= rxByte;
-                        3'b101: byte5 <= rxByte;
-                        3'b110: byte6 <= rxByte;
-                        3'b111: byte7 <= rxByte;
-                    endcase               
-                   
-                   wrAddr <= wrAddr + 1;
-                   fifoCount <= fifoCount + 1;
-                  
-               end
-           else if (incrementH == 1'b0 && decrementH == 1'b1)
-               begin
-                   fifoCount <= fifoCount - 1;
-                   rdAddr <= rdAddr + 1;
-               end
-   
-           else if (incrementH == 1'b1 && decrementH == 1'b1)
-               begin
+               wrSt0: begin
+                        sramFsmState <= wrSt1;
+                      end
+               wrSt1: begin
+                        sramFsmState <= wrSt2;
+                      end
+               wrSt2: begin
+                        sramFsmState <= wrSt3;
+                      end
+               wrSt3: begin
+                        sramFsmState <= wrSt4;
+                      end
+               wrSt4: begin
+                        sramFsmState <= wrSt5;
+                      end
+               wrSt5: begin
+                        sramFsmState <= rdWrInit;
+                      end
                 
-                    case (wrAddr)
-                        3'b000: byte0 <= rxByte;
-                        3'b001: byte1 <= rxByte;
-                        3'b010: byte2 <= rxByte;
-                        3'b011: byte3 <= rxByte;
-                        3'b100: byte4 <= rxByte;
-                        3'b101: byte5 <= rxByte;
-                        3'b110: byte6 <= rxByte;
-                        3'b111: byte7 <= rxByte;
-                    endcase  
+               default: begin
+                           $display($time," ERROR Case statement1 default used ");
+                        end
+            endcase
+         end
+   end            
+   
+assign grabAddressH = ((sramFsmState==rdWrInit) & reqH);
+assign setCEH     = ((sramFsmState==rdWrInit) & reqH);
+assign clearCEH   = ((sramFsmState==rdSt1) | (sramFsmState==wrSt1));
+assign setOEH     = (sramFsmState==rdSt0);
+assign clearOEH   = (sramFsmState==rdSt1);
+assign setWEH     = (sramFsmState==wrSt0);
+assign clearWEH   = (sramFsmState==wrSt1);
+assign setDriveBusH     = ((sramFsmState==rdWrInit) & reqH & ~readH);
+assign clearDriveBusH   = (sramFsmState==wrSt2);
+assign loadReadDataH    = (sramFsmState==rdSt1);
 
-                    wrAddr <= wrAddr + 1;
-                    rdAddr <= rdAddr + 1;
-
-
-               end
-
-        end    
-            
-end
-
-
-// mux for reading the correct byte based on rdAddr
-always @(*)
-begin
-        case(rdAddr)
-            3'b000: rxData = byte0;
-            3'b001: rxData = byte1;
-            3'b010: rxData = byte2;
-            3'b011: rxData = byte3;
-            3'b100: rxData = byte4;
-            3'b101: rxData = byte5;
-            3'b110: rxData = byte6;
-            3'b111: rxData = byte7;
-        endcase  
-
-end
-
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            ceL <= 1'b1;
+         end
+      else if (setCEH==1'b1)
+         begin
+            ceL <= 1'b0;
+         end
+      else if (clearCEH==1'b1)
+         begin
+            ceL <= 1'b1;
+         end
+      else 
+         begin
+            ceL <= ceL;
+         end
+   end
+   
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            oeL <= 1'b1;
+         end
+      else if (setOEH==1'b1)
+         begin
+            oeL <= 1'b0;
+         end
+      else if (clearOEH==1'b1)
+         begin
+            oeL <= 1'b1;
+         end
+      else 
+         begin
+            oeL <= oeL;
+         end
+   end
+   
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            weL <= 1'b1;
+         end
+      else if (setWEH==1'b1)
+         begin
+            weL <= 1'b0;
+         end
+      else if (clearWEH==1'b1)
+         begin
+            weL <= 1'b1;
+         end
+      else 
+         begin
+            weL <= weL;
+         end
+   end
+   
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            driveBusH <= 1'b0;
+         end
+      else if (setDriveBusH==1'b1)
+         begin
+            driveBusH <= 1'b1;
+         end
+      else if (clearDriveBusH==1'b1)
+         begin
+            driveBusH <= 1'b0;
+         end
+      else 
+         begin
+            driveBusH <= driveBusH;
+         end
+   end
+   
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            ackH <= 1'b0;
+         end
+      else if ((sramFsmState==rdSt4) | (sramFsmState==wrSt4))
+         begin
+            ackH <= 1'b1;
+         end
+      else 
+         begin
+            ackH <= 1'b0;
+         end
+   end
+   
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            userReadData <= 16'b0;
+         end
+      else if (loadReadDataH==1'b1)
+         begin
+            userReadData <= DQ;
+         end
+      else 
+         begin
+            userReadData <= userReadData;
+         end
+   end
+   
+always @(posedge sysClk or negedge resetL)
+   begin
+      if (resetL==1'b0)
+         begin
+            sramA <= 16'b0;
+         end
+      else if (grabAddressH==1'b1)
+         begin
+            sramA <= userAdr;
+         end
+      else 
+         begin
+            sramA <= sramA;
+         end
+   end
+               
 endmodule
+
+
+
