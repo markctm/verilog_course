@@ -1,0 +1,17 @@
+VCD info: dumpfile memory_waves.vcd opened for output.
+VCD warning: array word sram_controller_tb.gs74117ax_inst.myMemoryA[4985] will conflict with an escaped identifier.
+Student: Mark Moreira | Student ID: 00000000 (placeholder)
+Phase 1 WRITE address=0x01379 data=0x5a78
+Entering PHASE_WRITE_END
+Entering PHASE_IDLE_1
+Entering PHASE_READ
+Phase 1 READ address=0x01379 data=0x5a78 expected=0x5A78 PASS
+Entering PHASE_READ_END
+Entering PHASE_IDLE_2
+Phase 2 WRITE address=0x02468 data=0xa5c3
+Phase 2 WRITE address=0x005a1 data=0x3c9f
+Phase 2 READ address=0x02468 data=0xa5c3 expected=0xa5c3 PASS
+Phase 2 READ address=0x005a1 data=0x3c9f expected=0x3c9f PASS
+Phase 2 READ address=0x01379 data=0x5a78 expected=0x5a78 PASS
+                 173Finish Application of Stimulus
+sram_controller_tb.v:230: $finish called at 17250 (10ps)

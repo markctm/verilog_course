@@ -24,6 +24,10 @@ inout [15:0]  DQ;
 
 localparam rdWrInit  = 5'b00000;
 
+wire [35:0] Mark_Moreira;
+assign Mark_Moreira = 36'hA00087137;
+
+
 localparam rdSt0     = 5'b00010;
 localparam rdSt1     = 5'b00011;
 localparam rdSt2     = 5'b00111;
@@ -125,14 +129,14 @@ always @(posedge sysClk or negedge resetL)
    
 assign grabAddressH = ((sramFsmState==rdWrInit) & reqH);
 assign setCEH     = ((sramFsmState==rdWrInit) & reqH);
-assign clearCEH   = ((sramFsmState==rdSt1) | (sramFsmState==wrSt1));
+assign clearCEH   = ((sramFsmState==rdSt4) | (sramFsmState==wrSt3));
 assign setOEH     = (sramFsmState==rdSt0);
-assign clearOEH   = (sramFsmState==rdSt1);
+assign clearOEH   = (sramFsmState==rdSt4);
 assign setWEH     = (sramFsmState==wrSt0);
-assign clearWEH   = (sramFsmState==wrSt1);
+assign clearWEH   = (sramFsmState==wrSt3);
 assign setDriveBusH     = ((sramFsmState==rdWrInit) & reqH & ~readH);
-assign clearDriveBusH   = (sramFsmState==wrSt2);
-assign loadReadDataH    = (sramFsmState==rdSt1);
+assign clearDriveBusH   = (sramFsmState==wrSt4);
+assign loadReadDataH    = (sramFsmState==rdSt4);
 
 always @(posedge sysClk or negedge resetL)
    begin

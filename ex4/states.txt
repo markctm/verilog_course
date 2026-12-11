@@ -1,0 +1,14 @@
+00 rdWrInit
+02 rdSt0
+03 rdSt1
+07 rdSt2
+08 rdSt3
+09 rdSt4
+0B rdSt5
+
+01 wrSt0
+05 wrSt1
+0D wrSt2
+0F wrSt3
+10 wrSt4
+11 wrSt5

@@ -1,0 +1,20 @@
+{
+  "signal": [
+    ["",
+      { "name": "Tick N", "wave": "================", "data": ["before", "Tick 1", "Tick 2", "Tick 3", "Tick 4", "Tick 5", "Tick 6", "Tick 7","Tick 8", "Tick 9", "Tick 10", "Tick 11", "Tick 12", "Tick 13", "Tick 14","Tick 15"] },
+      { "name": "sysClk", "wave": "p..............." },
+      { "name": "reqH", "wave": "01.....01.....0." },
+      { "name": "readH", "wave": "0.......1.....0." },
+      { "name": "userAdr", "wave": "==..............", "data": ["","Addr = 0x01379"] },
+      { "name": "userWrData", "wave": "==..............", "data": ["","Data = 0x5A78"] },
+      { "name": "ackH", "wave": "0......10.....10" },    
+      { "name": "userReadData", "wave": "=.............=.", "data": ["0x0000", "0x05A78"] }, 
+      { "name": "sramA", "wave": ".x=.............", "data": ["Addr = 0x01379"] },
+      { "name": "ok ceL", "wave": "1.0...1..0....1." },
+      { "name": "ok oeL", "wave": "1.........0...1." },
+      { "name": "ok weL", "wave": "1..0..1........." },
+      { "name": ["tspan", {"fill": "red"}, "DQ"], "wave": "z....z..z=....z.", "data": ["write data"]  ["read data"]},
+      { "name": "state", "wave": "=.==============", "data": ["Init", "wrSt0", "wrSt1", "wrSt2", "wrSt3", "wrSt4", "wrSt5", "init","rdSt0", "rdSt1", "rdSt2", "rdSt3", "rdSt4", "rdSt5", "init"] },
+    ]
+]
+}
